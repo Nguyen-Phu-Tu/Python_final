@@ -1,0 +1,17 @@
+=== BIÊN BẢN KIỂM TOÁN GIẢ LẬP DỮ LIỆU THÔ (DATA CORRUPTION LOG) ===
+- File nguồn: data/Students_Grading_Dataset_Biased.csv
+- Số dòng ban đầu: 5000 dòng | Số cột: 23 cột
+- Random Seed cố định: 42 (Đảm bảo tái lập 100% kết quả)
+
+[1] Lỗi chuỗi & Khoảng trắng: Đã làm lệch định dạng chuỗi trên 300 dòng ở các cột ['Department', 'Gender', 'Grade', 'Internet_Access_at_Home'].
+[2] Lỗi nhiễu & Ngoại lai (Outliers): Đã chèn 150 dòng giá trị vô lý (điểm âm, điểm > 100, giờ học > 168h/tuần, tuổi âm hoặc > 90).
+[3] Lỗi dữ liệu rỗng (NaN - Tổng 350 ô):
+    + 150 ô trống ở cột điểm thành phần ['Assignments_Avg', 'Quizzes_Avg', 'Projects_Score'] (Sẽ điền bằng 0).
+    + 180 ô trống ở cột hành vi ['Attendance (%)', 'Study_Hours_per_Week', 'Sleep_Hours_per_Night'] (Sẽ điền bằng Trung vị - Median).
+    + 20 ô trống ở cột khóa chính Student_ID (10) và nhãn Grade (10) (Sẽ xóa bỏ dòng).
+[4] Lỗi kiểu dữ liệu & Đơn vị đo: Đã gắn hậu tố ('%', 'h', 'giờ') và dấu phẩy thập phân vào 250 ô ở cột 'Attendance (%)' và 'Study_Hours_per_Week'.
+[5] Lỗi trùng lặp (Duplicates): Đã chèn thêm 100 dòng trùng (80 dòng trùng hoàn toàn + 20 dòng trùng mã Student_ID nhưng lệch điểm).
+
+[6] Định dạng xuất file: Đã lưu thành công file 'data/students_dirty.csv' với dấu phân cách ';' (Tổng số dòng sau khi phá: 5100 dòng).
+
+
